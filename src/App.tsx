@@ -54,7 +54,7 @@ function App() {
           scrollTrigger: { trigger: element, start: "top 88%", once: true }
         });
       });
-    }, heroRef);
+    }, document.body);
     return () => ctx.revert();
   }, [reducedMotion]);
 
