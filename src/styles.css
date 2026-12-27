@@ -68,3 +68,21 @@
 .magnetic-hint{position:absolute;bottom:20px;display:flex;align-items:center;gap:7px;font:8px var(--mono);letter-spacing:.13em;color:#8e9c92}
 @media(max-width:700px){.live-grid{grid-template-columns:1fr}.live-lab{padding-top:90px;padding-bottom:95px}.live-card-foot{align-items:flex-start}.water-stage,.type-stage,.compare-stage,.magnetic-stage{height:245px}.type-word{font-size:54px}}
 @media(prefers-reduced-motion:reduce){.wave{animation:none!important}.type-word span,.type-word em{transition:none!important;transform:none;opacity:1}}
+
+
+/* Source code panels for reusable motion studies */
+.live-code-action{padding:0 17px 16px;display:flex;justify-content:flex-end}
+.live-code-action button,.copy-code{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(196,226,138,.35);background:rgba(196,226,138,.06);color:var(--lime);padding:9px 12px;font:10px var(--mono);cursor:pointer;transition:background .2s,border-color .2s}
+.live-code-action button:hover,.copy-code:hover{background:rgba(196,226,138,.14);border-color:var(--lime)}
+.code-panel{margin-top:20px;padding:22px;background:#11191a;border:1px solid rgba(196,226,138,.3);animation:code-in .3s ease both}
+.code-panel-head{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.code-panel-head>div{display:flex;flex-direction:column;gap:8px}
+.code-panel-head strong{font-size:18px;font-weight:500}
+.code-close{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);background:transparent;color:#dce5dc;cursor:pointer}
+.code-panel pre{margin:20px 0 14px;padding:18px;overflow-x:auto;background:#080d0e;border:1px solid var(--line);color:#dce8d7;font:12px/1.8 var(--mono);white-space:pre}
+.code-panel code{font:inherit}
+.code-note{margin:13px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+.copy-code{background:var(--lime);color:#142017;border-color:var(--lime);font-weight:500}
+@keyframes code-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.code-panel{padding:15px;margin-top:14px}.code-panel pre{font-size:10px;padding:13px}.code-panel-head strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.code-panel{animation:none}}
