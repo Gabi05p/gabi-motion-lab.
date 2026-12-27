@@ -71,12 +71,15 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
 
 export default function LiquidAtmosphere() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const pausedRef = useRef(paused);
-  useEffect(() => { pausedRef.current = paused; }, [paused]);
   const [paused, setPaused] = useState(false);
   const [fallback, setFallback] = useState(false);
   const [showCode, setShowCode] = useState(false);
   const [copied, setCopied] = useState(false);
+  const pausedRef = useRef(paused);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
