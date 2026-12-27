@@ -70,6 +70,7 @@ function App() {
         </a>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
           <a href="#lab" onClick={() => setMenuOpen(false)}>Laboratório</a>
+          <a href="#live-lab" onClick={() => setMenuOpen(false)}>Demos ao vivo</a>
           <a href="#method" onClick={() => setMenuOpen(false)}>Método</a>
           <a href="https://github.com/Gabi05p/gabi-motion-lab." target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13}/></a>
         </nav>
