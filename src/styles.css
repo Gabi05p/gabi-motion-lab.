@@ -109,3 +109,27 @@
 .story-copy a{display:inline-flex;align-items:center;gap:9px;margin-top:18px;color:var(--lime);font-size:12px}
 @media(max-width:759px){.story-intro{min-height:390px;padding:90px 7vw 65px}.story-panel{height:70svh;min-height:500px}.story-copy{left:7vw;right:7vw}.story-copy h3{font-size:clamp(54px,14vw,82px)}.story-shade{background:linear-gradient(90deg,rgba(4,10,10,.68),rgba(4,10,10,.15)),linear-gradient(0deg,rgba(4,10,10,.4),transparent 70%)}}
 @media(prefers-reduced-motion:reduce){.story-image{transform:none!important}}
+
+
+/* Liquid Atmosphere — WebGL water study */
+.liquid-section{background:#0b1112;padding-top:125px;padding-bottom:135px}
+.liquid-demo{height:min(680px,72vw);min-height:430px;position:relative;overflow:hidden;background:#07333a;border:1px solid rgba(196,226,138,.18);isolation:isolate}
+.liquid-demo canvas,.liquid-fallback-waves{position:absolute;inset:0;width:100%;height:100%;display:block}
+.liquid-overlay{position:absolute;z-index:2;left:8%;top:50%;transform:translateY(-50%);max-width:470px;pointer-events:none}
+.liquid-overlay>span{display:flex;align-items:center;gap:9px;color:#d3e7d0;font:9px var(--mono);letter-spacing:.16em}
+.liquid-overlay h3{font-size:clamp(58px,8vw,104px);line-height:.88;letter-spacing:-.08em;font-weight:500;margin:28px 0 20px;text-shadow:0 4px 30px rgba(0,0,0,.2)}
+.liquid-overlay h3 em{font-family:'Playfair Display',serif;color:#d1e9b2;font-weight:500}
+.liquid-overlay p{font-size:13px;line-height:1.7;color:#e0e9df;max-width:300px;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.liquid-overlay button{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;margin-top:18px;border:1px solid rgba(235,248,231,.55);background:rgba(3,23,26,.2);backdrop-filter:blur(8px);color:#fff;padding:12px 15px;font-size:11px;cursor:pointer}
+.liquid-overlay button span{display:grid;place-items:center}
+.liquid-coordinate{position:absolute;right:25px;bottom:22px;color:rgba(239,249,236,.8);font:9px var(--mono);letter-spacing:.12em}
+.liquid-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;border-bottom:1px solid var(--line);font:8px var(--mono);letter-spacing:.1em;color:#96a49b}
+.liquid-meta button{border:0;background:transparent;color:var(--lime);font:9px var(--mono);cursor:pointer}
+.liquid-code{margin-top:18px;padding:20px;background:#11191a;border:1px solid rgba(196,226,138,.25)}
+.liquid-code>div{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.liquid-code pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d0e;padding:17px;color:#dce8d7;font:11px/1.8 var(--mono);margin:17px 0}
+.liquid-code p{color:var(--muted);font-size:11px;line-height:1.6;margin:0}
+.liquid-fallback-waves{background:radial-gradient(ellipse at 68% 25%,rgba(184,220,183,.65),transparent 15%),radial-gradient(ellipse at 35% 65%,rgba(29,142,133,.9),transparent 48%),linear-gradient(145deg,#0b2631,#087078 55%,#041e2a);animation:fallback-water 9s ease-in-out infinite alternate}
+@keyframes fallback-water{from{transform:scale(1) translate3d(-1%,0,0)}to{transform:scale(1.08) translate3d(1%,-1%,0)}}
+@media(max-width:700px){.liquid-section{padding-top:90px;padding-bottom:95px}.liquid-demo{height:590px;min-height:0}.liquid-overlay{left:7%;right:7%;top:48%}.liquid-overlay h3{font-size:clamp(58px,15vw,86px)}.liquid-coordinate{font-size:7px;right:13px;bottom:13px}.liquid-meta{flex-wrap:wrap;line-height:1.6}.liquid-meta span:nth-child(2){display:none}.liquid-code{padding:14px}.liquid-code pre{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.liquid-fallback-waves{animation:none}}
