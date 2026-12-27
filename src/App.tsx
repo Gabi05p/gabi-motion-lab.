@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Code2, Menu, Waves, X } from "lucide-react";
 import InteractiveShowcase from "./components/InteractiveShowcase";
+import ScrollStoryDemo from "./components/ScrollStoryDemo";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -123,6 +124,7 @@ function App() {
       </section>
 
       <InteractiveShowcase />
+      <ScrollStoryDemo />
 
       <section className="manifesto">
         <div className="manifesto-inner reveal"><span className="section-kicker">03 / PRINCÍPIO</span><h2>Make it feel.<br/><em>Make it fast.</em></h2><p>Uma experiência premium também precisa ser leve, acessível e confiável.</p></div>
