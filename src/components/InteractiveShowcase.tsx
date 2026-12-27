@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import type { CSSProperties, PointerEvent } from "react";
 import { ArrowUpRight, Play, RotateCcw, Waves, Sparkles } from "lucide-react";
 
 export default function InteractiveShowcase() {
@@ -8,7 +9,7 @@ export default function InteractiveShowcase() {
   const [magnet, setMagnet] = useState({ x: 0, y: 0 });
   const magneticRef = useRef<HTMLButtonElement>(null);
 
-  function moveMagnet(event: React.PointerEvent<HTMLButtonElement>) {
+  function moveMagnet(event: PointerEvent<HTMLButtonElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
     setMagnet({
       x: (event.clientX - rect.left - rect.width / 2) * 0.22,
@@ -51,7 +52,7 @@ export default function InteractiveShowcase() {
 
         <article className="live-card">
           <div className="live-card-head"><span>03 — IMAGE REVEAL</span><span>RANGE / CLIP-PATH</span></div>
-          <div className="compare-stage" style={{ "--split": split + "%" } as React.CSSProperties}>
+          <div className="compare-stage" style={{ "--split": split + "%" } as CSSProperties}>
             <img className="compare-base" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85" alt="Paisagem de montanhas e lago" />
             <div className="compare-overlay"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85" alt="Lago alpino cercado por montanhas" /></div>
             <div className="compare-line"><span>DRAG</span></div>
