@@ -71,6 +71,8 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
 
 export default function LiquidAtmosphere() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pausedRef = useRef(paused);
+  useEffect(() => { pausedRef.current = paused; }, [paused]);
   const [paused, setPaused] = useState(false);
   const [fallback, setFallback] = useState(false);
   const [showCode, setShowCode] = useState(false);
@@ -137,7 +139,6 @@ export default function LiquidAtmosphere() {
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       if (!reduced) frame = requestAnimationFrame(render);
     };
-    const pausedRef = { current: paused };
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
